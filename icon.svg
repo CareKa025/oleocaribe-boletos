@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <!-- Fondo verde oscuro redondeado -->
+  <rect width="192" height="192" rx="38" fill="#166534"/>
+
+  <!-- Tronco de palma -->
+  <rect x="88" y="105" width="16" height="50" rx="6" fill="#92400e"/>
+  <rect x="90" y="108" width="5" height="45" rx="3" fill="#a16207" opacity="0.4"/>
+
+  <!-- Hoja central (arriba) -->
+  <ellipse cx="96" cy="72" rx="9" ry="36" fill="#16a34a"/>
+  <ellipse cx="96" cy="72" rx="4" ry="34" fill="#22c55e" opacity="0.5"/>
+
+  <!-- Hoja izquierda -->
+  <ellipse cx="96" cy="72" rx="9" ry="36" fill="#16a34a"
+    transform="rotate(-45 96 105)"/>
+  <ellipse cx="96" cy="72" rx="4" ry="34" fill="#22c55e" opacity="0.4"
+    transform="rotate(-45 96 105)"/>
+
+  <!-- Hoja derecha -->
+  <ellipse cx="96" cy="72" rx="9" ry="36" fill="#16a34a"
+    transform="rotate(45 96 105)"/>
+  <ellipse cx="96" cy="72" rx="4" ry="34" fill="#22c55e" opacity="0.4"
+    transform="rotate(45 96 105)"/>
+
+  <!-- Hoja izquierda baja -->
+  <ellipse cx="96" cy="72" rx="7" ry="30" fill="#15803d"
+    transform="rotate(-70 96 105)"/>
+
+  <!-- Hoja derecha baja -->
+  <ellipse cx="96" cy="72" rx="7" ry="30" fill="#15803d"
+    transform="rotate(70 96 105)"/>
+
+  <!-- Racimos de fruta (círculos naranjas) -->
+  <circle cx="80" cy="108" r="8" fill="#ea580c"/>
+  <circle cx="96" cy="112" r="8" fill="#dc2626"/>
+  <circle cx="112" cy="108" r="8" fill="#ea580c"/>
+  <circle cx="88" cy="116" r="6" fill="#b91c1c"/>
+  <circle cx="104" cy="116" r="6" fill="#b91c1c"/>
+
+  <!-- Brillo en los racimos -->
+  <circle cx="77" cy="105" r="2.5" fill="#fed7aa" opacity="0.6"/>
+  <circle cx="93" cy="109" r="2.5" fill="#fed7aa" opacity="0.6"/>
+  <circle cx="109" cy="105" r="2.5" fill="#fed7aa" opacity="0.6"/>
+
+  <!-- Texto OC -->
+  <text x="96" y="178" text-anchor="middle"
+    font-family="'Arial Black', Arial, sans-serif"
+    font-weight="900" font-size="18" fill="#bbf7d0"
+    letter-spacing="2">OC</text>
+</svg>

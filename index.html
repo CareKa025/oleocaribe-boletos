@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#15803d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="OleoCaribe">
+  <title>OleoCaribe — Boletos de Cosecha</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="qrcode.min.js"></script>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+<!-- ═══════════════════════════════════════════════════ HEADER -->
+<header class="app-header sticky top-0 z-40">
+  <div class="flex items-center justify-between px-4 py-3">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 bg-green-500 rounded-xl flex items-center justify-center shadow-inner">
+        <span class="text-xl leading-none">🌴</span>
+      </div>
+      <div>
+        <h1 class="font-extrabold text-white text-base leading-tight tracking-wide">OleoCaribe</h1>
+        <p class="text-green-200 text-xs leading-tight">Boletos de Cosecha</p>
+      </div>
+    </div>
+    <button id="btn-install"
+      class="hidden bg-yellow-400 text-green-900 text-xs font-bold px-3 py-2 rounded-xl shadow active:scale-95 transition-transform">
+      ⬇ Instalar App
+    </button>
+  </div>
+
+  <!-- TAB BAR -->
+  <div class="flex border-t border-green-600">
+    <button id="tab-btn-nuevo"
+      class="tab-btn active flex-1 py-2.5 text-sm font-bold flex items-center justify-center gap-1.5"
+      onclick="showTab('nuevo')">
+      <span>📄</span> Nuevo Boleto
+    </button>
+    <button id="tab-btn-historial"
+      class="tab-btn flex-1 py-2.5 text-sm font-bold flex items-center justify-center gap-1.5"
+      onclick="showTab('historial')">
+      <span>📋</span> Historial
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════ NUEVO BOLETO -->
+<div id="tab-nuevo" class="tab-pane p-4 space-y-4">
+
+  <!-- ── FORMULARIO ── -->
+  <div id="section-form" class="space-y-4">
+
+    <!-- Información General -->
+    <div class="card">
+      <h2 class="section-title">📋 Información General</h2>
+
+      <div class="field-row">
+        <label class="field-label">Boleto ID <span class="badge-readonly">AUTO</span></label>
+        <input id="boleto-id" type="text" readonly
+          class="field-input font-mono font-bold text-green-700 bg-green-50 cursor-default select-all">
+      </div>
+
+      <div class="field-row">
+        <label class="field-label" for="placa">Placa del Camión <span class="req">*</span></label>
+        <input id="placa" type="text" placeholder="Ej: MT08993" maxlength="20"
+          class="field-input uppercase tracking-widest"
+          oninput="this.value=this.value.toUpperCase()">
+      </div>
+
+      <div class="field-row">
+        <label class="field-label" for="fecha">Fecha <span class="req">*</span></label>
+        <input id="fecha" type="date" class="field-input">
+      </div>
+
+      <div class="field-row mb-0">
+        <label class="field-label" for="supervisor">ID Supervisor <span class="req">*</span></label>
+        <input id="supervisor" type="text" placeholder="Ej: 340553" class="field-input">
+      </div>
+    </div>
+
+    <!-- Lotes de Racimos -->
+    <div class="card">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="section-title mb-0">🌿 Lotes de Racimos</h2>
+        <button onclick="addRow('racimos')" class="btn-add-row">+ Agregar fila</button>
+      </div>
+      <div id="empty-racimos" class="table-empty">
+        Sin lotes registrados. Presiona "+ Agregar fila".
+      </div>
+      <div id="wrap-racimos" class="hidden overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b-2 border-green-200">
+              <th class="text-left py-2 px-2 text-green-800 font-bold text-xs uppercase tracking-wide">Lote</th>
+              <th class="text-left py-2 px-2 text-green-800 font-bold text-xs uppercase tracking-wide">Racimos</th>
+              <th class="w-10"></th>
+            </tr>
+          </thead>
+          <tbody id="tbody-racimos"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Lotes de Sacos -->
+    <div class="card">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="section-title mb-0">🛍️ Lotes de Sacos</h2>
+        <button onclick="addRow('sacos')" class="btn-add-row btn-add-sacos">+ Agregar fila</button>
+      </div>
+      <div id="empty-sacos" class="table-empty">
+        Sin lotes registrados. Presiona "+ Agregar fila".
+      </div>
+      <div id="wrap-sacos" class="hidden overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b-2 border-yellow-200">
+              <th class="text-left py-2 px-2 text-yellow-800 font-bold text-xs uppercase tracking-wide">Lote</th>
+              <th class="text-left py-2 px-2 text-yellow-800 font-bold text-xs uppercase tracking-wide">Sacos</th>
+              <th class="w-10"></th>
+            </tr>
+          </thead>
+          <tbody id="tbody-sacos"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Errores de validación -->
+    <div id="form-errors" class="hidden error-box"></div>
+
+    <!-- Botón generar -->
+    <button onclick="generateQR()"
+      class="w-full bg-green-700 hover:bg-green-800 active:bg-green-900 active:scale-98 text-white font-extrabold py-4 rounded-2xl text-lg shadow-lg flex items-center justify-center gap-2 transition-all">
+      <span class="text-2xl">📱</span> Generar Código QR
+    </button>
+
+  </div><!-- /section-form -->
+
+  <!-- ── SECCIÓN QR (oculta hasta generar) ── -->
+  <div id="section-qr" class="hidden space-y-4">
+
+    <div class="card text-center">
+      <!-- Encabezado boleto -->
+      <div class="flex items-center justify-center gap-2 mb-1">
+        <span class="pill-green" id="qr-boleto-id">—</span>
+      </div>
+      <p class="font-extrabold text-gray-900 text-2xl tracking-widest mb-0.5" id="qr-placa">—</p>
+      <p class="text-sm text-gray-500 mb-4" id="qr-meta">—</p>
+
+      <!-- Canvas QR -->
+      <div class="flex justify-center mb-4">
+        <div class="qr-frame">
+          <canvas id="qr-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Botones acción QR -->
+      <div class="grid grid-cols-2 gap-2 mb-4">
+        <button onclick="downloadQR()" class="qr-action-btn bg-blue-600 text-white">
+          ⬇️ Descargar PNG
+        </button>
+        <button onclick="printCurrentQR()" class="qr-action-btn bg-violet-600 text-white">
+          🖨️ Imprimir
+        </button>
+        <button onclick="copyPayload()" class="qr-action-btn bg-slate-600 text-white">
+          📋 Copiar Payload
+        </button>
+        <button onclick="showFullscreenQR()" class="qr-action-btn bg-green-600 text-white">
+          ⛶ Pantalla Completa
+        </button>
+      </div>
+
+      <!-- Payload -->
+      <div class="payload-box">
+        <p class="payload-label">PAYLOAD</p>
+        <p id="qr-payload" class="payload-text"></p>
+      </div>
+    </div>
+
+    <div class="flex gap-3">
+      <button onclick="startNewReport()"
+        class="flex-1 bg-green-700 text-white font-bold py-3.5 rounded-xl text-sm active:scale-98 transition-transform">
+        + Nuevo Boleto
+      </button>
+      <button onclick="showTab('historial')"
+        class="flex-1 bg-slate-600 text-white font-bold py-3.5 rounded-xl text-sm active:scale-98 transition-transform">
+        Ver Historial
+      </button>
+    </div>
+
+  </div><!-- /section-qr -->
+
+</div><!-- /tab-nuevo -->
+
+<!-- ═══════════════════════════════════════════════ HISTORIAL -->
+<div id="tab-historial" class="tab-pane hidden p-4 space-y-4">
+
+  <!-- Filtros -->
+  <div class="card space-y-3">
+    <h2 class="section-title">🔍 Buscar Reportes</h2>
+    <input id="search-text" type="text"
+      placeholder="Boleto ID o Placa del camión..."
+      class="field-input"
+      oninput="filterHistory()">
+    <div class="flex gap-2">
+      <input id="search-date" type="date" class="field-input flex-1" onchange="filterHistory()">
+      <button onclick="clearSearch()"
+        class="bg-slate-200 text-slate-700 font-semibold px-4 rounded-xl text-sm active:bg-slate-300 whitespace-nowrap">
+        ✕ Limpiar
+      </button>
+    </div>
+    <select id="sort-order" class="field-input" onchange="filterHistory()">
+      <option value="desc">Más reciente primero</option>
+      <option value="asc">Más antiguo primero</option>
+    </select>
+  </div>
+
+  <!-- Contador y refresh -->
+  <div class="flex justify-between items-center px-1">
+    <span id="history-count" class="text-sm text-slate-500 font-medium">0 reportes</span>
+    <button onclick="refreshHistory()" class="text-green-700 text-sm font-bold active:opacity-70">
+      🔄 Actualizar
+    </button>
+  </div>
+
+  <!-- Lista de reportes -->
+  <div id="history-list" class="space-y-3"></div>
+
+  <!-- Estado vacío -->
+  <div id="history-empty" class="hidden text-center py-16">
+    <p class="text-5xl mb-4">📭</p>
+    <p class="text-slate-500 font-semibold">No hay reportes guardados.</p>
+    <p class="text-slate-400 text-sm mt-1">Genera tu primer boleto en "Nuevo Boleto".</p>
+  </div>
+
+</div><!-- /tab-historial -->
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════ MODALES -->
+
+<!-- Modal: QR en pantalla completa -->
+<div id="modal-fullscreen"
+  class="hidden fixed inset-0 bg-black z-50 flex flex-col items-center justify-center gap-4 p-4">
+  <p class="text-green-300 text-xs font-bold uppercase tracking-widest">
+    Muestre este código al operador de báscula
+  </p>
+  <p id="fs-boleto-id" class="text-white font-mono font-extrabold text-xl"></p>
+  <canvas id="qr-fullscreen" class="rounded-2xl"></canvas>
+  <div class="text-center">
+    <p id="fs-placa" class="text-white font-extrabold text-2xl tracking-widest"></p>
+    <p id="fs-fecha" class="text-slate-400 text-sm mt-0.5"></p>
+    <p id="fs-supervisor" class="text-slate-400 text-sm"></p>
+  </div>
+  <button onclick="closeFullscreen()"
+    class="mt-2 bg-white text-black font-bold py-3 px-10 rounded-2xl text-base active:scale-95 transition-transform">
+    ✕ Cerrar
+  </button>
+</div>
+
+<!-- Modal: Detalle de reporte -->
+<div id="modal-detail"
+  class="hidden fixed inset-0 bg-black/70 z-50 flex items-end backdrop-blur-sm">
+  <div class="bg-white rounded-t-3xl w-full max-h-[92vh] overflow-y-auto">
+    <!-- Handle -->
+    <div class="flex justify-center pt-3 pb-1">
+      <div class="w-10 h-1 bg-slate-300 rounded-full"></div>
+    </div>
+
+    <div class="px-5 pb-6 space-y-4">
+      <!-- Header -->
+      <div class="flex justify-between items-start pt-1">
+        <div>
+          <p id="det-boleto-id" class="font-mono font-extrabold text-green-700 text-lg"></p>
+          <p id="det-placa" class="font-extrabold text-slate-900 text-2xl tracking-widest"></p>
+        </div>
+        <button onclick="closeDetail()"
+          class="w-9 h-9 bg-slate-100 rounded-full flex items-center justify-center text-slate-500 font-bold text-lg active:bg-slate-200">
+          ✕
+        </button>
+      </div>
+
+      <!-- QR en detalle -->
+      <div class="flex justify-center">
+        <div class="qr-frame-sm">
+          <canvas id="qr-detail"></canvas>
+        </div>
+      </div>
+
+      <!-- Datos del reporte -->
+      <div id="det-content" class="space-y-3 text-sm"></div>
+
+      <!-- Payload -->
+      <div class="payload-box">
+        <p class="payload-label">PAYLOAD</p>
+        <p id="det-payload" class="payload-text"></p>
+      </div>
+
+      <!-- Acciones -->
+      <div class="grid grid-cols-2 gap-2">
+        <button id="det-btn-duplicate"
+          class="qr-action-btn bg-yellow-500 text-white font-bold">
+          📑 Duplicar
+        </button>
+        <button id="det-btn-download"
+          class="qr-action-btn bg-blue-600 text-white">
+          ⬇️ Descargar QR
+        </button>
+        <button id="det-btn-print"
+          class="qr-action-btn bg-violet-600 text-white">
+          🖨️ Imprimir
+        </button>
+        <button id="det-btn-fullscreen"
+          class="qr-action-btn bg-green-600 text-white">
+          ⛶ Pantalla Completa
+        </button>
+      </div>
+
+      <button onclick="closeDetail()"
+        class="w-full bg-slate-100 text-slate-700 font-semibold py-3 rounded-xl text-sm active:bg-slate-200">
+        Cerrar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"
+  class="hidden fixed bottom-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm font-semibold
+         px-5 py-3 rounded-2xl shadow-2xl z-[60] whitespace-nowrap pointer-events-none">
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

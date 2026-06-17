@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <!-- Fondo completo (sin bordes redondeados — para maskable icon el sistema recorta) -->
+  <rect width="192" height="192" fill="#166534"/>
+
+  <!-- Tronco -->
+  <rect x="88" y="110" width="16" height="45" rx="6" fill="#92400e"/>
+  <rect x="90" y="113" width="5" height="40" rx="3" fill="#a16207" opacity="0.4"/>
+
+  <!-- Hojas -->
+  <ellipse cx="96" cy="76" rx="9" ry="34" fill="#16a34a"/>
+  <ellipse cx="96" cy="76" rx="4" ry="32" fill="#22c55e" opacity="0.5"/>
+
+  <ellipse cx="96" cy="76" rx="9" ry="34" fill="#16a34a"
+    transform="rotate(-45 96 108)"/>
+  <ellipse cx="96" cy="76" rx="4" ry="32" fill="#22c55e" opacity="0.4"
+    transform="rotate(-45 96 108)"/>
+
+  <ellipse cx="96" cy="76" rx="9" ry="34" fill="#16a34a"
+    transform="rotate(45 96 108)"/>
+  <ellipse cx="96" cy="76" rx="4" ry="32" fill="#22c55e" opacity="0.4"
+    transform="rotate(45 96 108)"/>
+
+  <ellipse cx="96" cy="76" rx="7" ry="28" fill="#15803d"
+    transform="rotate(-68 96 108)"/>
+  <ellipse cx="96" cy="76" rx="7" ry="28" fill="#15803d"
+    transform="rotate(68 96 108)"/>
+
+  <!-- Racimos -->
+  <circle cx="80" cy="112" r="8" fill="#ea580c"/>
+  <circle cx="96" cy="116" r="8" fill="#dc2626"/>
+  <circle cx="112" cy="112" r="8" fill="#ea580c"/>
+  <circle cx="88" cy="120" r="6" fill="#b91c1c"/>
+  <circle cx="104" cy="120" r="6" fill="#b91c1c"/>
+  <circle cx="77" cy="109" r="2.5" fill="#fed7aa" opacity="0.6"/>
+  <circle cx="93" cy="113" r="2.5" fill="#fed7aa" opacity="0.6"/>
+  <circle cx="109" cy="109" r="2.5" fill="#fed7aa" opacity="0.6"/>
+
+  <text x="96" y="178" text-anchor="middle"
+    font-family="'Arial Black', Arial, sans-serif"
+    font-weight="900" font-size="18" fill="#bbf7d0"
+    letter-spacing="2">OC</text>
+</svg>

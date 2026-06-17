@@ -1,0 +1,50 @@
+{
+  "name": "OleoCaribe — Boletos de Cosecha",
+  "short_name": "OleoCaribe",
+  "description": "Generación de boletos de cosecha de palma africana con código QR. Funciona sin conexión.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#166534",
+  "theme_color": "#15803d",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": ["productivity"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Nuevo Boleto",
+      "short_name": "Nuevo",
+      "description": "Crear un nuevo boleto de cosecha",
+      "url": "./index.html#nuevo"
+    },
+    {
+      "name": "Historial",
+      "short_name": "Historial",
+      "description": "Ver historial de boletos",
+      "url": "./index.html#historial"
+    }
+  ]
+}
